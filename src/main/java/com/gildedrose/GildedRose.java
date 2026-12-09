@@ -41,6 +41,13 @@ class GildedRose {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
         } else if (item.name.startsWith(FRESH_FISH)) {
             decreaseQuality(item, 3);
+            if (hasPassedSellByDate(item)) {
+                item.quality = MIN_QUALITY;
+            return;
+            }
+            if(item.quality==MIN_QUALITY){
+                (new EmailSender()).send("allison@guildedrose.inn","Fresh Fish reached 0 quality","!!!");
+            }
         } else {
             decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         }
